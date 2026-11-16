@@ -39,7 +39,7 @@ def test_search_based_escalations_match_the_safe_decoder() -> None:
 
 
 def test_search_based_objective_stays_close_to_greedy() -> None:
-    """Not "always >= greedy": empirically (see PHASE2_PLAN.md / CORPUS.md write-up),
+    """Not "always >= greedy": empirically (see datasets/synthetic/CORPUS.md),
     the GA matches greedy exactly on smaller/forest-shaped subjects but can fall
     marginally short (observed: within ~1% relative) on the largest graphs within a
     bounded population/generation budget -- a real, honest finding, not something to

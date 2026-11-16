@@ -1,4 +1,4 @@
-# Modest LLM-generator evaluation (Phase 2, PHASE2_PLAN.md cost/scope note): now
+# Modest LLM-generator evaluation (supplementary; not reported in the paper): now
 # that OPENAI_API_KEY is supplied, run the "seqrefactor" ordering strategy with the
 # real LLM generator over a small, deliberately chosen subset of the corpus that
 # carries positive_dependencies / negative_dependencies edges (the exact structure

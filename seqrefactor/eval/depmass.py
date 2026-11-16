@@ -132,7 +132,7 @@ def wilcoxon_h4(avoided_negative: list[float], forgone_positive: list[float]) ->
         note = (
             f"only {result.n} subject(s) available (minimum {MIN_SUBJECTS_FOR_TEST} to run "
             "the paired test at all); the corpus in this increment (three synthetic "
-            "subjects, see REPO_MAP.md) is too small for a statistical H4 conclusion "
+            "subjects) is too small for a statistical H4 conclusion "
             "-- this is a data-coverage gap, not a negative result."
         )
     return H4Result(

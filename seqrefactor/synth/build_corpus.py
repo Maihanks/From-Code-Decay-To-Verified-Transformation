@@ -21,7 +21,7 @@ Two families:
    despite growing subject count.
 
 Subjects are kept deliberately small relative to the brief's suggested 8..25
-class range (PHASE2_PLAN.md's cost/scope note): every ablation step costs a
+class range (a deliberate cost/scope decision): every ablation step costs a
 real sidecar compile+test cycle, and this corpus is meant to actually be run
 within one session, not just generated.
 """

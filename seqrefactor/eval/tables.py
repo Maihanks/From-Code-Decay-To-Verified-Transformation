@@ -1,8 +1,6 @@
-"""Table II/III/IV emission and results/SUMMARY.md (Working Brief §8: "make it
-trivial to replace the paper's [RESULTS PENDING] markers with real, current
-numbers" -- see REPO_MAP.md §3 for why the paper on disk does not currently
-have such markers; this module exists so it can adopt them without further
-plumbing work whenever it does).
+"""Table emission (``table2_ablation``, ``table3_depmass``, ``table4_efficiency``)
+and results/SUMMARY.md. File names follow this repository's internal numbering,
+not the paper's; README.md maps each file to the paper table it backs.
 
 Every table is emitted three ways to ``results/``: CSV (data of record), LaTeX
 (``\\begin{table}...``, for an IEEE build), and Markdown (for quick review).
@@ -272,10 +270,10 @@ def summary_md(
     honesty_note = (
         "HONESTY NOTE: H4's dependency-mass inputs are seeded catalogue defaults "
         "(`seqrefactor/graph/rules.py`), not mined from version history -- see that "
-        "module's docstring. RQ4's weight-sensitivity sweep "
-        "(`seqrefactor/eval/weight_sweep.py`) and the open-source subject tier with "
-        "mined reference orders (paper Section VII-C) remain out of scope for this "
-        "increment; see REPO_MAP.md."
+        "module's docstring. The dependency mass is used only as a tie-break in the "
+        "paper (Ms in Algorithm 1), and H4 is not one of the paper's hypotheses. "
+        "Labels H1-H4 here are this repository's internal names; see "
+        "`evaluation/H1_SAFETY.md` for the paper's H1-H3."
     )
     lines += ["", h5_note, "", honesty_note]
     out_dir.mkdir(parents=True, exist_ok=True)

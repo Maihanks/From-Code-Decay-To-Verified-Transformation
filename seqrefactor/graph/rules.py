@@ -67,18 +67,15 @@ def rules_for(prerequisite_category: str, dependent_category: str) -> Precedence
 # Signed (positive/negative) dependency table (Working Brief §2 / C1)
 # --------------------------------------------------------------------------
 #
-# HONESTY NOTE: the Working Brief that requested this table asks for
-# probabilities "seeded from the operation-frequency ratings" of a Markovic
-# analysis cited as [32] in the paper. That citation does not exist in this
-# repository's paper draft (SEQ_REFACTOR_paper.docx, references end at
-# [31]) -- see REPO_MAP.md §3 for the full discrepancy this was flagged
-# against. Rather than fabricate a citation or invent numbers and present
-# them as literature-derived, every probability below is an illustrative
+# HONESTY NOTE: the paper attributes the signed (remove/introduce) relations
+# behind the dependency mass Ms(v) to Markovic (2016). The probabilities
+# below were not transcribed from that source: rather than invent numbers
+# and present them as literature-derived, every probability below is an illustrative
 # default seeded by directional plausibility from the same refactoring
 # literature the PREREQUISITE rules above cite (Fowler 2018), with its
 # rationale stated inline. These are placeholders for a future increment
 # that mines real co-occurrence/cascade frequencies from version history
-# (paper Section IX-D's own stated future work), not a claim of measured
+# (the paper's Section 9 future work: per-edge confidences learned from refactoring histories), not a claim of measured
 # frequency. Category pairs here are deliberately disjoint from
 # PRECEDENCE_RULES above: a given ordered category pair is either a hard
 # prerequisite or a soft signed dependency, never both, so no edge is ever
