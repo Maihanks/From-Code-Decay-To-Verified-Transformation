@@ -211,6 +211,14 @@ def run_corpus_study(
     rather than a synthetic |V| sweep. Complements, not replaces, the sweep:
     this shows real subjects' actual cost; the sweep shows the asymptotic trend
     at sizes larger than any single subject provides.
+
+    Known limitation: only step 0 uses the manifest's hand-declared edges. Each
+    later step rebuilds the surviving smells' edges with the catalogue rules and
+    structural containment (``graph.builder``), in both modes, so manifest
+    edges those rules do not derive are dropped after the first step (for
+    example both edges of ``notification_mixed_v1``'s 2-cycle, which is why that
+    graph-only fixture records four steps). Both modes always see the same graph,
+    so the from-scratch vs. incremental comparison stays like for like.
     """
     weights = ImpactWeights()
     subjects = subjects if subjects is not None else list_subjects()

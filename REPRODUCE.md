@@ -148,6 +148,15 @@ with a fresh run, re-run `make h1-safety` and expect the RQ3 aggregates to move.
 `synthetic_V*` rows) and `evaluation/RQ3_CURRENT_CORPUS.md` (median session speed-up about 2x,
 p ≈ 0.001 on the current corpus alone; wall-clock figures vary by a few tenths between runs).
 
+**Known limitation of the corpus sessions.** Only the first step of each corpus session uses the
+manifest's hand-declared edges. Every later step rebuilds the surviving smells' edges with the
+Table 2 rules and structural containment, in both modes, so manifest edges those rules do not
+derive are dropped. For example, `notification_mixed_v1` loses its 2-cycle and records four steps,
+and `pilot_checkout_v1` loses two of its eight edges. Both modes always see the same graph, so the
+from-scratch vs. incremental comparison is still like for like, but after step 0 the sessions do not
+follow the manifest graphs exactly. Keeping the manifest edges would change the corpus rows and
+therefore the RQ3 numbers.
+
 The equivalence of the two modes, which RQ3 depends on, is checked by
 `uv run pytest tests/property -q`. It holds by construction for every corpus state.
 
