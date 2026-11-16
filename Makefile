@@ -1,7 +1,7 @@
 CONFIG ?= configs/ablation.yaml
 OUT ?= results
 
-.PHONY: results test scaling h1-safety
+.PHONY: results test scaling h1-safety rq3-current
 
 # Run the ablation matrix for $(CONFIG) and write table2/3/4 + SUMMARY.md to
 # $(OUT) (internal table numbering; see README.md for the paper mapping).
@@ -25,3 +25,10 @@ scaling:
 # offline; reads only committed CSV/JSON, runs no new experiments.
 h1-safety:
 	uv run python -m seqrefactor.eval.h1_safety_check
+
+# Supplementary: repeat the RQ3 corpus measurement on the current 28-subject
+# corpus into evaluation/table4_efficiency_current_corpus.* and
+# evaluation/RQ3_CURRENT_CORPUS.md. Offline, a few seconds. Does not modify
+# evaluation/table4_efficiency.csv (the data behind the paper's RQ3).
+rq3-current:
+	uv run python -m seqrefactor.eval.rq3_current_corpus

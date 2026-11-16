@@ -249,6 +249,11 @@ them is still part of the package, but the paper does not rely on them:
   In the paper the signed mass serves only as a tie-break.
 - `evaluation/table5_detector_quality.*`: detector precision/recall against planted smells.
 - `evaluation/table6_random_baseline.*`: random-order reference statistics.
+- `evaluation/table4_efficiency_current_corpus.*`, `evaluation/RQ3_CURRENT_CORPUS.md`: RQ3
+  repeated on the current 28-subject corpus (`make rq3-current`). Incremental maintenance is still
+  significantly cheaper (p ≈ 0.001), but the median session speed-up is about 2x, not 3.44x: the
+  one-step `conflict_*` subjects and the pilot are slightly slower incrementally, while every
+  multi-step subject speeds up and the gain grows with size.
 - `evaluation/fig_scaling.*`, `evaluation/scaling_summary.md`: log-log scaling plot of
   per-step edge derivations.
 - `evaluation/llm_pilot/`, `evaluation/llm_eval_modest/`: small LLM-generator runs.

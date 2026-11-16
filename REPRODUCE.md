@@ -143,6 +143,11 @@ On the current 28-subject corpus this yields 266 rows, not the committed 246, be
 changed after the committed corpus rows were measured (see §1). If you replace the corpus rows
 with a fresh run, re-run `make h1-safety` and expect the RQ3 aggregates to move.
 
+`make rq3-current` does this re-run without touching the paper's data: it writes
+`evaluation/table4_efficiency_current_corpus.*` (current corpus rows plus the committed
+`synthetic_V*` rows) and `evaluation/RQ3_CURRENT_CORPUS.md` (median session speed-up about 2x,
+p ≈ 0.001 on the current corpus alone; wall-clock figures vary by a few tenths between runs).
+
 The equivalence of the two modes, which RQ3 depends on, is checked by
 `uv run pytest tests/property -q`. It holds by construction for every corpus state.
 

@@ -33,6 +33,7 @@ repository's internal numbering, not the paper's. REPRODUCE.md explains how to r
 | `table3_depmass.{csv,md,tex}` | Dependency-mass study (internal H4: not supported, p = 0.486). The signed mass is only a tie-break in the paper |
 | `table5_detector_quality.{csv,md,tex}` | Native detector precision/recall/F1 against planted smells |
 | `table6_random_baseline.{csv,md,tex}` | Mean and spread of random and random-topological orders |
+| `table4_efficiency_current_corpus.{csv,md,tex}`, `RQ3_CURRENT_CORPUS.md` | RQ3 repeated on the current 28-subject corpus plus the committed size-sweep sessions (`make rq3-current`); statistics and per-session speed-ups |
 | `fig_scaling.{png,pdf}`, `scaling_summary.md` | Log-log plot of per-step edge derivations against module size (`make scaling`) |
 | `llm_pilot/` | Small controlled LLM-generator pilot (gpt-5); see its README |
 | `llm_eval_modest/` | Modest LLM-generator run on four subjects; see its README |
