@@ -118,6 +118,9 @@ class OperationCounters(BaseModel):
 class Ordering(BaseModel):
     agenda: list[SmellId] = Field(default_factory=list)  # dependency-safe, impact-forward
     escalations: list[list[SmellId]] = Field(default_factory=list)  # SCCs, human review
+    # Smells outside every cycle that depend (directly or transitively) on a cycle
+    # member: never emitted while the cycle is open (paper Section 4), sorted by id.
+    held_back: list[SmellId] = Field(default_factory=list)
     counters: OperationCounters = Field(default_factory=OperationCounters)
 
 

@@ -6,7 +6,9 @@ selection: a smell enters the ready set only when its in-degree reaches
 zero (safety, OR-1), and among ready smells the max-heap always yields the
 highest-impact one (impact-forward, OR-2). Residual cycles are decomposed
 into strongly-connected components by Tarjan's algorithm and escalated for
-human review rather than broken automatically (OR-3).
+human review rather than broken automatically (OR-3). Smells that depend on a
+cycle member are held back (``Ordering.held_back``), not emitted, until the
+cycle is resolved; every other smell is still scheduled (paper Section 4).
 
 CRITICAL INVARIANT -- safety before priority: no code path in this module
 may emit a smell before an unresolved prerequisite, regardless of impact.
@@ -65,9 +67,9 @@ def order(
 
     Complexity is ``O((|V| + |E|) log |V|)`` with a binary heap: O(|V|)
     extractions and O(|E|) pushes for the traversal, O(|V| + |E|) for the
-    Tarjan decomposition of any residual cycle (skipped entirely on a cache
-    hit when ``condensation_cache`` is supplied and the residual is
-    unchanged from a previous call).
+    Tarjan decomposition of any residual cycle. The held-back classification
+    of the residual is memoised in ``condensation_cache`` when supplied, so an
+    unchanged residual is not re-classified on the next call.
 
     ``condensation_cache``, when passed, is mutated in place -- callers that
     want memoisation across steps (Working Brief §3, orchestrator's
@@ -113,21 +115,23 @@ def order(
             if len(comp) > 1:  # a genuine cycle -> escalate, never break automatically
                 escalations.append(sorted(comp))
 
+        # Every residual vertex outside a non-trivial SCC is downstream of a cycle
+        # (it never reached in-degree zero because some ancestor is a cycle
+        # member). Paper Section 4: such smells are held back while the cycle is
+        # open, never emitted -- emitting them would place a smell before an
+        # unresolved prerequisite and break Proposition 1.
         cache_key = _residual_cache_key(residual) if condensation_cache is not None else None
         if cache_key is not None and cache_key in condensation_cache:
-            singleton_order = condensation_cache[cache_key]
+            held_back = condensation_cache[cache_key]
         else:
-            # Order the acyclic condensation of the residual: its safe (singleton) parts.
-            condensation = nx.condensation(residual)
-            singleton_order = [
-                next(iter(condensation.nodes[scc_node]["members"]))
-                for scc_node in nx.topological_sort(condensation)
-                if len(condensation.nodes[scc_node]["members"]) == 1
-            ]
-            counters.order_renumbering_operations += len(singleton_order)
+            cycle_members = {v for comp in escalations for v in comp}
+            held_back = sorted(v for v in residual if v not in cycle_members)
+            counters.order_renumbering_operations += len(held_back)
             if cache_key is not None:
-                condensation_cache[cache_key] = singleton_order
+                condensation_cache[cache_key] = held_back
+    else:
+        held_back = []
 
-        agenda.extend(singleton_order)
-
-    return Ordering(agenda=agenda, escalations=escalations, counters=counters)
+    return Ordering(
+        agenda=agenda, escalations=escalations, held_back=list(held_back), counters=counters
+    )

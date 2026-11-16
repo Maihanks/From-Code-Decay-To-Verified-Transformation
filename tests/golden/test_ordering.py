@@ -37,8 +37,15 @@ def test_ordering_is_safe_and_impact_forward(subject: str) -> None:
     # OR-1: every prerequisite precedes its dependent. POSITIVE/NEGATIVE edges are
     # deliberately excluded here: they are soft (tie-break/cascade-anticipation
     # only, Working Brief §2 acceptance check) and never constrain feasibility.
+    # An emitted smell's prerequisite must itself be emitted, earlier. A smell whose
+    # prerequisite is escalated or held back must not be emitted at all (paper
+    # Section 4, Proposition 1).
     for e in prerequisite_edges:
-        if e.src in pos and e.dst in pos:
+        if e.dst in pos:
+            assert e.src in pos, (
+                f"[{subject}] safety violated: {e.dst} emitted while its prerequisite "
+                f"{e.src} is unresolved (escalated or held back)"
+            )
             assert pos[e.src] < pos[e.dst], (
                 f"[{subject}] safety violated: {e.src} must precede {e.dst}"
             )
@@ -60,9 +67,22 @@ def test_ordering_is_safe_and_impact_forward(subject: str) -> None:
     )
     assert escalated.isdisjoint(pos), f"[{subject}] an escalated smell leaked into the agenda"
 
-    # Every node is accounted for exactly once: either ordered or escalated.
-    assert set(pos) | escalated == g.node_ids()
-    assert set(pos).isdisjoint(escalated)
+    # Smells that depend on a cycle member are held back, exactly those.
+    held = set(out.held_back)
+    dependents_of_cycles: set[str] = set()
+    frontier = set(escalated)
+    while frontier:
+        nxt = {e.dst for e in prerequisite_edges if e.src in frontier} - escalated - dependents_of_cycles
+        dependents_of_cycles |= nxt
+        frontier = nxt
+    assert held == dependents_of_cycles, (
+        f"[{subject}] held-back set mismatch: expected {dependents_of_cycles}, got {held}"
+    )
+
+    # Every node is accounted for exactly once: ordered, escalated or held back.
+    assert set(pos) | escalated | held == g.node_ids()
+    assert set(pos).isdisjoint(escalated) and set(pos).isdisjoint(held)
+    assert escalated.isdisjoint(held)
 
 
 def test_impact_forward_selection_among_ready_smells() -> None:

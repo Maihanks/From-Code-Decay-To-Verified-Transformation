@@ -1,10 +1,10 @@
 # Ground-truth dependency structure for notification_mixed_v1: a mixed subject
 # combining a genuine 2-cycle (s1 <-> s2), a smell that depends on a member of
-# that cycle (s3, depends on s1) and therefore can only be ordered once the
-# cycle's condensation is resolved, and a fully independent smell (s4) that is
-# ready immediately. Exercises escalation of a *partial* cycle alongside
-# continued dependency-safe ordering of the acyclic remainder (Algorithm 1,
-# lines on the residual condensation).
+# that cycle (s3, depends on s1) and is therefore held back -- never emitted --
+# until the cycle is resolved, and a fully independent smell (s4) that is ready
+# immediately. Exercises escalation of a *partial* cycle alongside continued
+# dependency-safe ordering of the rest (paper Section 4: agenda [s4], escalation
+# [s1, s2], held back [s3]).
 subject: notification_mixed_v1
 acyclic: false
 smells:

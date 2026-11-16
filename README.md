@@ -115,7 +115,8 @@ S2 BUILD       Table 2 catalogue rules between co-located smells + structural co
                -> prerequisite edges Ep (hard); signed remove/introduce relations (soft,
                feed only the tie-break Ms)
 S3 ORDER       Algorithm 1: max-heap Kahn keyed by (Impact, Ms, id); residual cycles ->
-               Tarjan SCCs -> escalated for human review
+               Tarjan SCCs -> escalated for human review; smells that depend
+               on a cycle are held back until it is resolved
 S4 RETRIEVE    TF-IDF / embedding retrieval + in-memory call graph -> generation context
 S5 GENERATE    deterministic baseline generator | OpenAI LLM adapter, in an isolated copy
 S6 VERIFY      metric deltas + JUnit tests (via jvm-sidecar) + architectural checks
@@ -132,7 +133,8 @@ while ready:
     for successor w of v:
         indegree[w] -= 1
         if indegree[w] == 0: push w onto ready
-# vertices never emitted lie on or behind a cycle -> Tarjan SCCs -> escalate
+# vertices never emitted: cycle members -> Tarjan SCCs -> escalate;
+# smells that depend on a cycle -> held back (never emitted while it is open)
 ```
 
 One ordering pass costs `O(|Ep| + |V| log |V|)`. Keeping the graph current costs `Θ(Σ nt²)` edge

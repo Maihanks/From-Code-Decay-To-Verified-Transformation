@@ -76,10 +76,11 @@ def test_operation_counters_are_populated_and_nonzero() -> None:
 
 
 def test_condensation_cache_hit_skips_renumbering_on_unchanged_residual() -> None:
-    """A persisting cycle alongside a dependent singleton across two calls with an
-    unchanged residual must reuse the cached condensation order (Working Brief
-    §3, deliverable 4) -- the second call's renumbering counter stays at zero
-    while the escalation and agenda outputs stay identical (mirrors
+    """A persisting cycle alongside a dependent smell across two calls with an
+    unchanged residual must reuse the cached residual classification -- the
+    second call's renumbering counter stays at zero while the outputs stay
+    identical. The dependent is held back, never emitted, while its
+    prerequisite is inside the open cycle (paper Section 4; mirrors
     notification_mixed_v1's cycle-plus-dependent structure)."""
     a = SmellInstance(id="a", category="X", loc=["A"])
     b = SmellInstance(id="b", category="Y", loc=["B"])
@@ -98,8 +99,10 @@ def test_condensation_cache_hit_skips_renumbering_on_unchanged_residual() -> Non
     second = order(g, impact, condensation_cache=cache)
 
     assert first.escalations == [["a", "b"]]
-    assert first.agenda == ["c"]
+    assert first.agenda == []
+    assert first.held_back == ["c"]
     assert second.agenda == first.agenda
+    assert second.held_back == first.held_back
     assert second.escalations == first.escalations
     assert first.counters.order_renumbering_operations == 1
     assert second.counters.order_renumbering_operations == 0
