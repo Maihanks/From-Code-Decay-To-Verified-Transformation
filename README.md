@@ -69,6 +69,29 @@ All numbers below are recomputed from committed data by `make h1-safety`
 The `tableN_*` file names under `evaluation/` follow the repository's internal numbering, not the
 paper's. Use the table above for the mapping.
 
+### Two experimental settings
+
+The paper evaluates SEQ-REFACTOR in two separate settings, and their numbers should not be mixed:
+
+1. **SEQ-REFACTOR's own pipeline (RQ1-RQ3, this repository).** RQ1 and RQ2 use the 28-subject
+   controlled corpus. RQ3 compares incremental and from-scratch graph maintenance on the sessions
+   recorded in `evaluation/table4_efficiency.csv`, which holds 22 sessions with a non-zero cost
+   difference (167 paired steps). Seventeen are corpus sessions (the 15 `synth_*` subjects,
+   `pilot_checkout_v1` and `notification_mixed_v1`), recorded on an earlier state of the corpus,
+   before the `conflict_*` subjects were added. The other five are synthetic size-sweep sessions
+   (`synthetic_V10` to `synthetic_V200`). The 22-session statistics (median speed-up 3.44x,
+   p = 4.8×10⁻⁷) are recomputed from this file by `make h1-safety`.
+2. **The coding-agent harness (RQ4, a separate experiment).** The public harness of Pietukhin and
+   Polášek ([hpietukhin/refactoring-with-llms](https://github.com/hpietukhin/refactoring-with-llms))
+   was cloned, and SEQ-REFACTOR was integrated into it as a fourth planner beside DAPS, TopS and
+   BeFS. All four planners drove the same LLM agent on one tap4j case, five runs each (paper §4.3,
+   Table 3 and §7.4). The harness calls every planner afresh on newly detected smells after each
+   edit, so the port rebuilds the dependency graph at every call. That is why RQ4 compares
+   orderings, not graph maintenance, and why Table 3 shows a quadratic term for SEQ-REFACTOR that
+   the incremental pipeline of setting 1 avoids. The agent runs and their aggregation live in the
+   harness fork; this repository keeps only the offline ordering comparison on the same case
+   (`evaluation/compare_tap4j_ordering.py`).
+
 ### Strategy names
 
 | Paper (§6) | `strategies:` value in configs |
