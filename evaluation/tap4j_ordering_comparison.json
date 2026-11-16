@@ -1,0 +1,601 @@
+{
+  "benchmark": {
+    "case_id": "Tap4j:462ab4c8c308",
+    "start_commit": "fb2451c64b4d78d1db062eac6695dab2fe1af2a2",
+    "target_elements": [
+      "org.tap4j.consumer.TestTap13Consumer",
+      "org.tap4j.model.BailOut",
+      "org.tap4j.producer.TestTap13YamlProducer"
+    ],
+    "finding_count": 17,
+    "finding_types": {
+      "Feature Envy": 13,
+      "Long Method": 1,
+      "Message Chains": 3
+    },
+    "ast_elements": 726,
+    "ast_edges": 1891,
+    "unresolved_calls": 1772
+  },
+  "seqrefactor_primary": {
+    "algorithm": "priority-queue Kahn; impact among prerequisite-ready nodes",
+    "impact_provider": "SeverityMetricProvider fallback used by the CLI",
+    "agenda": [
+      {
+        "id": "ba48ad0c9cc51d8564dd10e1472fed49b4f786afb14c232608cb21a1d4da10d3",
+        "type": "Long Method",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.setUp",
+        "line": 64,
+        "impact": 0.4
+      },
+      {
+        "id": "196bbeb27e05106c254d0ae8ef1a8144f69545c2280ef288e23671f546a8fc54",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerTapStream1AndPrintDetails",
+        "line": 200,
+        "impact": 0.0
+      },
+      {
+        "id": "35b76d3e540b8bca0a6b21ecf4d482d19e6ac769ea6c6e75574d33dfaac47eb9",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToInvalidFile",
+        "line": 229,
+        "impact": 0.0
+      },
+      {
+        "id": "4525f4558779ecc1228766cc60f6ccca575184f702eb6b9576804e62481b9b0a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTr",
+        "line": 73,
+        "impact": 0.0
+      },
+      {
+        "id": "464d511a93978063ebd50944907880678ff23509a3db8203853b8987e701727a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTrFooter",
+        "line": 60,
+        "impact": 0.0
+      },
+      {
+        "id": "5fb2d22004a03520c58efee592463c5e46d5393085279d4be895f19fe7ca19f0",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerPlanTr",
+        "line": 131,
+        "impact": 0.0
+      },
+      {
+        "id": "623a3327aa04cfa3bab8400cfebfcbaab7c7c0cda42b13a322daf10a7867e953",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerPlanCommentTrFooter",
+        "line": 117,
+        "impact": 0.0
+      },
+      {
+        "id": "97446e72fb3afbcc902e34e6bb2f6024c43a5cb1bc20b0fbff6fa163b994f345",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToStringWriter",
+        "line": 186,
+        "impact": 0.0
+      },
+      {
+        "id": "9e51461321e7b0ed9e07de6a60713ee141d0e95de0ec2412467fae3a0b254aa9",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanskipall",
+        "line": 95,
+        "impact": 0.0
+      },
+      {
+        "id": "a5fb184f7799f4fa09e6ce5f827a73b63f3b5849e3838468c6060dc823e9a8ef",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.setUp",
+        "line": 64,
+        "impact": 0.0
+      },
+      {
+        "id": "a6c8fae981483cf90c6fbdd99a622a41ada8fba50ff51f4a4a9bfdaff19fea11",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToInvalidWriter",
+        "line": 250,
+        "impact": 0.0
+      },
+      {
+        "id": "b53b8c8229cae3de44659add7edb9da3bdd6c89fef8fbf5e194134c84275ba28",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTrFooter",
+        "line": 60,
+        "impact": 0.0
+      },
+      {
+        "id": "d32a789e3e1986cec1566bcd460125c281eea447ce91bdb439c21a941dc536ca",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testTapProducer",
+        "line": 109,
+        "impact": 0.0
+      },
+      {
+        "id": "db2b949cb4a1bf7d8bc1258e617b754598dea47924b819448b713f968d1153cf",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTr",
+        "line": 73,
+        "impact": 0.0
+      },
+      {
+        "id": "ef967a7928432bb6f2e8cae6294811d1bf9a2a964d3fe0c1a3a5a5aa6e65be1a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToNullWriter",
+        "line": 208,
+        "impact": 0.0
+      },
+      {
+        "id": "f59f537dc829d3bc0ab6603caab46d7b95a93f05a20b4eec2ed9cf2d4579ad3d",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerTapStream1AndPrintDetails",
+        "line": 200,
+        "impact": 0.0
+      },
+      {
+        "id": "f95b39822cf9e756a262b91fd50842f58e98b0f4e5822136e34484085c3bde38",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlan",
+        "line": 85,
+        "impact": 0.0
+      }
+    ],
+    "graph_edges": 0,
+    "prerequisite_edges": 0,
+    "prerequisite_violations": 0,
+    "impact_reciprocal_rank_score": 0.4,
+    "operation_counters": {
+      "vertex_touches": 17,
+      "edge_touches": 0,
+      "heap_operations": 34,
+      "order_renumbering_operations": 0
+    }
+  },
+  "seqrefactor_metric_sensitivity": {
+    "algorithm": "same SEQ primary ordering with measured CBO + tree-sitter cyclomatic complexity",
+    "note": "Sensitivity only; not the current CLI fallback provider.",
+    "agenda": [
+      {
+        "id": "35b76d3e540b8bca0a6b21ecf4d482d19e6ac769ea6c6e75574d33dfaac47eb9",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToInvalidFile",
+        "line": 229,
+        "impact": 0.4
+      },
+      {
+        "id": "97446e72fb3afbcc902e34e6bb2f6024c43a5cb1bc20b0fbff6fa163b994f345",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToStringWriter",
+        "line": 186,
+        "impact": 0.4
+      },
+      {
+        "id": "a5fb184f7799f4fa09e6ce5f827a73b63f3b5849e3838468c6060dc823e9a8ef",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.setUp",
+        "line": 64,
+        "impact": 0.4
+      },
+      {
+        "id": "a6c8fae981483cf90c6fbdd99a622a41ada8fba50ff51f4a4a9bfdaff19fea11",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToInvalidWriter",
+        "line": 250,
+        "impact": 0.4
+      },
+      {
+        "id": "ba48ad0c9cc51d8564dd10e1472fed49b4f786afb14c232608cb21a1d4da10d3",
+        "type": "Long Method",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.setUp",
+        "line": 64,
+        "impact": 0.4
+      },
+      {
+        "id": "d32a789e3e1986cec1566bcd460125c281eea447ce91bdb439c21a941dc536ca",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testTapProducer",
+        "line": 109,
+        "impact": 0.4
+      },
+      {
+        "id": "ef967a7928432bb6f2e8cae6294811d1bf9a2a964d3fe0c1a3a5a5aa6e65be1a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToNullWriter",
+        "line": 208,
+        "impact": 0.4
+      },
+      {
+        "id": "196bbeb27e05106c254d0ae8ef1a8144f69545c2280ef288e23671f546a8fc54",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerTapStream1AndPrintDetails",
+        "line": 200,
+        "impact": 0.0
+      },
+      {
+        "id": "4525f4558779ecc1228766cc60f6ccca575184f702eb6b9576804e62481b9b0a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTr",
+        "line": 73,
+        "impact": 0.0
+      },
+      {
+        "id": "464d511a93978063ebd50944907880678ff23509a3db8203853b8987e701727a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTrFooter",
+        "line": 60,
+        "impact": 0.0
+      },
+      {
+        "id": "5fb2d22004a03520c58efee592463c5e46d5393085279d4be895f19fe7ca19f0",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerPlanTr",
+        "line": 131,
+        "impact": 0.0
+      },
+      {
+        "id": "623a3327aa04cfa3bab8400cfebfcbaab7c7c0cda42b13a322daf10a7867e953",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerPlanCommentTrFooter",
+        "line": 117,
+        "impact": 0.0
+      },
+      {
+        "id": "9e51461321e7b0ed9e07de6a60713ee141d0e95de0ec2412467fae3a0b254aa9",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanskipall",
+        "line": 95,
+        "impact": 0.0
+      },
+      {
+        "id": "b53b8c8229cae3de44659add7edb9da3bdd6c89fef8fbf5e194134c84275ba28",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTrFooter",
+        "line": 60,
+        "impact": 0.0
+      },
+      {
+        "id": "db2b949cb4a1bf7d8bc1258e617b754598dea47924b819448b713f968d1153cf",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTr",
+        "line": 73,
+        "impact": 0.0
+      },
+      {
+        "id": "f59f537dc829d3bc0ab6603caab46d7b95a93f05a20b4eec2ed9cf2d4579ad3d",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerTapStream1AndPrintDetails",
+        "line": 200,
+        "impact": 0.0
+      },
+      {
+        "id": "f95b39822cf9e756a262b91fd50842f58e98b0f4e5822136e34484085c3bde38",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlan",
+        "line": 85,
+        "impact": 0.0
+      }
+    ],
+    "impact_reciprocal_rank_score": 1.0371428571428571,
+    "operation_counters": {
+      "vertex_touches": 17,
+      "edge_touches": 0,
+      "heap_operations": 34,
+      "order_renumbering_operations": 0
+    }
+  },
+  "havriil_tops": {
+    "algorithm": "SCC-condensed topological orders; normalized distance + vertex score",
+    "agenda": [
+      {
+        "id": "ba48ad0c9cc51d8564dd10e1472fed49b4f786afb14c232608cb21a1d4da10d3",
+        "type": "Long Method",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.setUp",
+        "line": 64,
+        "vertex_weight": 6
+      },
+      {
+        "id": "35b76d3e540b8bca0a6b21ecf4d482d19e6ac769ea6c6e75574d33dfaac47eb9",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToInvalidFile",
+        "line": 229,
+        "vertex_weight": 1
+      },
+      {
+        "id": "97446e72fb3afbcc902e34e6bb2f6024c43a5cb1bc20b0fbff6fa163b994f345",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToStringWriter",
+        "line": 186,
+        "vertex_weight": 1
+      },
+      {
+        "id": "a5fb184f7799f4fa09e6ce5f827a73b63f3b5849e3838468c6060dc823e9a8ef",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.setUp",
+        "line": 64,
+        "vertex_weight": 1
+      },
+      {
+        "id": "a6c8fae981483cf90c6fbdd99a622a41ada8fba50ff51f4a4a9bfdaff19fea11",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToInvalidWriter",
+        "line": 250,
+        "vertex_weight": 1
+      },
+      {
+        "id": "d32a789e3e1986cec1566bcd460125c281eea447ce91bdb439c21a941dc536ca",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testTapProducer",
+        "line": 109,
+        "vertex_weight": 1
+      },
+      {
+        "id": "ef967a7928432bb6f2e8cae6294811d1bf9a2a964d3fe0c1a3a5a5aa6e65be1a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToNullWriter",
+        "line": 208,
+        "vertex_weight": 1
+      },
+      {
+        "id": "196bbeb27e05106c254d0ae8ef1a8144f69545c2280ef288e23671f546a8fc54",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerTapStream1AndPrintDetails",
+        "line": 200,
+        "vertex_weight": 3
+      },
+      {
+        "id": "4525f4558779ecc1228766cc60f6ccca575184f702eb6b9576804e62481b9b0a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTr",
+        "line": 73,
+        "vertex_weight": 3
+      },
+      {
+        "id": "464d511a93978063ebd50944907880678ff23509a3db8203853b8987e701727a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTrFooter",
+        "line": 60,
+        "vertex_weight": 3
+      },
+      {
+        "id": "f95b39822cf9e756a262b91fd50842f58e98b0f4e5822136e34484085c3bde38",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlan",
+        "line": 85,
+        "vertex_weight": 3
+      },
+      {
+        "id": "5fb2d22004a03520c58efee592463c5e46d5393085279d4be895f19fe7ca19f0",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerPlanTr",
+        "line": 131,
+        "vertex_weight": 3
+      },
+      {
+        "id": "623a3327aa04cfa3bab8400cfebfcbaab7c7c0cda42b13a322daf10a7867e953",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerPlanCommentTrFooter",
+        "line": 117,
+        "vertex_weight": 3
+      },
+      {
+        "id": "9e51461321e7b0ed9e07de6a60713ee141d0e95de0ec2412467fae3a0b254aa9",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanskipall",
+        "line": 95,
+        "vertex_weight": 3
+      },
+      {
+        "id": "f59f537dc829d3bc0ab6603caab46d7b95a93f05a20b4eec2ed9cf2d4579ad3d",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerTapStream1AndPrintDetails",
+        "line": 200,
+        "vertex_weight": 0
+      },
+      {
+        "id": "b53b8c8229cae3de44659add7edb9da3bdd6c89fef8fbf5e194134c84275ba28",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTrFooter",
+        "line": 60,
+        "vertex_weight": 0
+      },
+      {
+        "id": "db2b949cb4a1bf7d8bc1258e617b754598dea47924b819448b713f968d1153cf",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTr",
+        "line": 73,
+        "vertex_weight": 0
+      }
+    ],
+    "preference_edges": 33,
+    "edge_kinds": {
+      "positive": 33
+    },
+    "preference_audit": {
+      "preference_edges": 33,
+      "violated_edges": 6,
+      "within_scc_violations": 6,
+      "cross_scc_edges": 21,
+      "cross_scc_violations": 0,
+      "cyclic_components": 1,
+      "largest_scc": 7
+    },
+    "positive_distance_score": 8.089682539682542,
+    "vertex_score": 9.568972693972695
+  },
+  "havriil_default_greedy": {
+    "algorithm": "iterative max positive-side-effect count; negative effects ignored",
+    "agenda": [
+      {
+        "id": "ba48ad0c9cc51d8564dd10e1472fed49b4f786afb14c232608cb21a1d4da10d3",
+        "type": "Long Method",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.setUp",
+        "line": 64,
+        "positive_score": 6
+      },
+      {
+        "id": "196bbeb27e05106c254d0ae8ef1a8144f69545c2280ef288e23671f546a8fc54",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerTapStream1AndPrintDetails",
+        "line": 200,
+        "positive_score": 3
+      },
+      {
+        "id": "4525f4558779ecc1228766cc60f6ccca575184f702eb6b9576804e62481b9b0a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTr",
+        "line": 73,
+        "positive_score": 3
+      },
+      {
+        "id": "464d511a93978063ebd50944907880678ff23509a3db8203853b8987e701727a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTrFooter",
+        "line": 60,
+        "positive_score": 3
+      },
+      {
+        "id": "5fb2d22004a03520c58efee592463c5e46d5393085279d4be895f19fe7ca19f0",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerPlanTr",
+        "line": 131,
+        "positive_score": 3
+      },
+      {
+        "id": "623a3327aa04cfa3bab8400cfebfcbaab7c7c0cda42b13a322daf10a7867e953",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerPlanCommentTrFooter",
+        "line": 117,
+        "positive_score": 3
+      },
+      {
+        "id": "9e51461321e7b0ed9e07de6a60713ee141d0e95de0ec2412467fae3a0b254aa9",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanskipall",
+        "line": 95,
+        "positive_score": 3
+      },
+      {
+        "id": "f95b39822cf9e756a262b91fd50842f58e98b0f4e5822136e34484085c3bde38",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlan",
+        "line": 85,
+        "positive_score": 3
+      },
+      {
+        "id": "35b76d3e540b8bca0a6b21ecf4d482d19e6ac769ea6c6e75574d33dfaac47eb9",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToInvalidFile",
+        "line": 229,
+        "positive_score": 1
+      },
+      {
+        "id": "97446e72fb3afbcc902e34e6bb2f6024c43a5cb1bc20b0fbff6fa163b994f345",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToStringWriter",
+        "line": 186,
+        "positive_score": 1
+      },
+      {
+        "id": "a5fb184f7799f4fa09e6ce5f827a73b63f3b5849e3838468c6060dc823e9a8ef",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.setUp",
+        "line": 64,
+        "positive_score": 1
+      },
+      {
+        "id": "a6c8fae981483cf90c6fbdd99a622a41ada8fba50ff51f4a4a9bfdaff19fea11",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToInvalidWriter",
+        "line": 250,
+        "positive_score": 1
+      },
+      {
+        "id": "b53b8c8229cae3de44659add7edb9da3bdd6c89fef8fbf5e194134c84275ba28",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTrFooter",
+        "line": 60,
+        "positive_score": 0
+      },
+      {
+        "id": "d32a789e3e1986cec1566bcd460125c281eea447ce91bdb439c21a941dc536ca",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testTapProducer",
+        "line": 109,
+        "positive_score": 1
+      },
+      {
+        "id": "db2b949cb4a1bf7d8bc1258e617b754598dea47924b819448b713f968d1153cf",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerHeaderPlanTr",
+        "line": 73,
+        "positive_score": 0
+      },
+      {
+        "id": "ef967a7928432bb6f2e8cae6294811d1bf9a2a964d3fe0c1a3a5a5aa6e65be1a",
+        "type": "Feature Envy",
+        "owner": "org.tap4j.producer.TestTap13YamlProducer.testDumpToNullWriter",
+        "line": 208,
+        "positive_score": 1
+      },
+      {
+        "id": "f59f537dc829d3bc0ab6603caab46d7b95a93f05a20b4eec2ed9cf2d4579ad3d",
+        "type": "Message Chains",
+        "owner": "org.tap4j.consumer.TestTap13Consumer.testConsumerTapStream1AndPrintDetails",
+        "line": 200,
+        "positive_score": 0
+      }
+    ],
+    "preference_audit": {
+      "preference_edges": 33,
+      "violated_edges": 6,
+      "within_scc_violations": 6,
+      "cross_scc_edges": 21,
+      "cross_scc_violations": 0,
+      "cyclic_components": 1,
+      "largest_scc": 7
+    }
+  },
+  "pairwise_agreement": {
+    "seqrefactor_vs_havriil_tops": {
+      "items": 17,
+      "pairs": 136,
+      "concordant": 95,
+      "discordant": 41,
+      "kendall_tau": 0.39705882352941174,
+      "agreement_fraction": 0.6985294117647058,
+      "mean_absolute_rank_displacement": 4.705882352941177,
+      "max_absolute_rank_displacement": 8
+    },
+    "seqrefactor_metric_sensitivity_vs_havriil_tops": {
+      "items": 17,
+      "pairs": 136,
+      "concordant": 124,
+      "discordant": 12,
+      "kendall_tau": 0.8235294117647058,
+      "agreement_fraction": 0.9117647058823529,
+      "mean_absolute_rank_displacement": 1.2941176470588236,
+      "max_absolute_rank_displacement": 6
+    },
+    "seqrefactor_vs_havriil_default_greedy": {
+      "items": 17,
+      "pairs": 136,
+      "concordant": 121,
+      "discordant": 15,
+      "kendall_tau": 0.7794117647058824,
+      "agreement_fraction": 0.8897058823529411,
+      "mean_absolute_rank_displacement": 1.7647058823529411,
+      "max_absolute_rank_displacement": 9
+    },
+    "havriil_tops_vs_havriil_default_greedy": {
+      "items": 17,
+      "pairs": 136,
+      "concordant": 86,
+      "discordant": 50,
+      "kendall_tau": 0.2647058823529412,
+      "agreement_fraction": 0.6323529411764706,
+      "mean_absolute_rank_displacement": 5.529411764705882,
+      "max_absolute_rank_displacement": 9
+    }
+  }
+}

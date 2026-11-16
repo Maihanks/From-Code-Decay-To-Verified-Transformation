@@ -42,14 +42,11 @@ the jvm-sidecar's current capabilities rather than anything about the code itsel
   files exercise (`JSONObject.java`, `JSONArray.java`, etc.) are still present in main source and
   still detected/ordered/refactored by the pipeline — only their *own dedicated* test coverage is
   reduced; other retained test files still exercise `JSONObject`/`JSONArray` indirectly.
-- `JSONPointerTest.java`, `XMLTest.java` (2 files) — read a fixture via
-  `getClass().getClassLoader().getResourceAsStream(...)`, a classpath-relative (not
-  filesystem-relative) lookup. The sidecar's `TestRunnerCommand.compile()` compiles `.java`
-  sources into a temp output directory but does not copy non-`.java` resources onto that output's
-  classpath (the way a Maven `process-test-resources` / Gradle `processTestResources` step
-  would). This is a real, generalisable sidecar limitation, not specific to these two files;
-  fixing it (making the sidecar copy `src/test/resources/**` onto the compiled classpath) is
-  future work if a later subject needs it.
+- `JSONPointerTest.java`, `XMLTest.java` (2 files) — read fixtures via
+  `getClass().getClassLoader().getResourceAsStream(...)`, a classpath-relative lookup. At the
+  time this subject was curated, the sidecar did not add `src/test/resources` to its classpath,
+  so these tests were excluded. The sidecar now adds standard Maven resource roots generically;
+  the original filtered corpus is retained unchanged for reproducibility.
 
 Net result, verified against the built sidecar: **445 tests, 441 passing, 0 failing** (4 tests
 skipped upstream via `@Ignore`, not excluded by this filtering).
@@ -118,7 +115,7 @@ mined one. This subject is therefore used for the ablation matrix (comparing ord
 against each other on cascading-violation count, net smell resolution, and ordering validity),
 not for the golden ordering test or the dependency-mass study, both of which need declared ground
 truth. Recovering a real reference order via `RefactoringMiner` against this project's actual
-commit history remains out of scope for this increment (see REPO_MAP.md).
+commit history remains out of scope.
 
 ## Results: a real, 12-step ablation run
 

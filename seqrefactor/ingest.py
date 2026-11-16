@@ -16,6 +16,8 @@ from seqrefactor.model import Module, PreconditionReport
 
 _MAIN_LAYOUTS = ("src/main/java", "src")
 _TEST_LAYOUTS = ("src/test/java", "test")
+_RESOURCE_LAYOUTS = ("src/main/resources", "src/test/resources")
+_DEPENDENCY_LAYOUTS = ("target/dependency", "lib")
 
 
 def _first_existing(root: Path, candidates: tuple[str, ...]) -> Path | None:
@@ -34,6 +36,13 @@ def load(path: Path, classpath: list[Path] | None = None) -> Module:
 
     source_files = sorted(main_dir.rglob("*.java")) if main_dir.is_dir() else []
     test_files = sorted(test_dir.rglob("*.java")) if test_dir and test_dir.is_dir() else []
+    resource_dirs = [root / rel for rel in _RESOURCE_LAYOUTS if (root / rel).is_dir()]
+    dependency_jars = [
+        jar
+        for rel in _DEPENDENCY_LAYOUTS
+        if (root / rel).is_dir()
+        for jar in sorted((root / rel).glob("*.jar"))
+    ]
     # If no dedicated main/ layout was found, main_dir fell back to the module root, which
     # would otherwise double-count files already claimed by test_dir.
     if test_dir is not None:
@@ -46,7 +55,7 @@ def load(path: Path, classpath: list[Path] | None = None) -> Module:
         test_files=test_files,
         main_dir=main_dir,
         test_dir=test_dir,
-        classpath=classpath or [],
+        classpath=[*(classpath or []), *dependency_jars, *resource_dirs],
     )
 
 

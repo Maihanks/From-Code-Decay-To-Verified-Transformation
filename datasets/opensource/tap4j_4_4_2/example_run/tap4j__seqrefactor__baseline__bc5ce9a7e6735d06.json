@@ -1,0 +1,150 @@
+{
+  "subject": "tap4j",
+  "strategy": "seqrefactor",
+  "generator": "baseline",
+  "steps": [
+    {
+      "index": 0,
+      "smell": "GodClass:org.tap4j.representer.Tap13Representer",
+      "verdict": {
+        "smell": "GodClass:org.tap4j.representer.Tap13Representer",
+        "accepted": false,
+        "rationale": "generator produced no patch",
+        "reason": "no_patch"
+      },
+      "introduced": [],
+      "cascading_violation": false,
+      "prerequisites_satisfied": true,
+      "metric": {
+        "cohesion": 0.0,
+        "coupling": 0.0,
+        "complexity": 0.0,
+        "readability": 0.0,
+        "architecture": 0.0
+      }
+    },
+    {
+      "index": 1,
+      "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResult",
+      "verdict": {
+        "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResult",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.271",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtracted"
+      ],
+      "cascading_violation": false,
+      "prerequisites_satisfied": true,
+      "metric": {
+        "cohesion": -0.4482758620689655,
+        "coupling": 0.0,
+        "complexity": 0.9,
+        "readability": 0.918918918918919,
+        "architecture": -0.017857142857142856
+      }
+    },
+    {
+      "index": 2,
+      "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtracted",
+      "verdict": {
+        "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtracted",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.295",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtracted"
+      ],
+      "cascading_violation": false,
+      "prerequisites_satisfied": true,
+      "metric": {
+        "cohesion": -0.32558139534883723,
+        "coupling": 0.0,
+        "complexity": 0.9,
+        "readability": 0.918918918918919,
+        "architecture": -0.017543859649122806
+      }
+    },
+    {
+      "index": 3,
+      "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtracted",
+      "verdict": {
+        "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtracted",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.309",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtractedExtracted"
+      ],
+      "cascading_violation": false,
+      "prerequisites_satisfied": true,
+      "metric": {
+        "cohesion": -0.25862068965517243,
+        "coupling": 0.0,
+        "complexity": 0.9,
+        "readability": 0.918918918918919,
+        "architecture": -0.017241379310344827
+      }
+    },
+    {
+      "index": 4,
+      "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtractedExtracted",
+      "verdict": {
+        "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtractedExtracted",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.317",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtractedExtractedExtracted"
+      ],
+      "cascading_violation": false,
+      "prerequisites_satisfied": true,
+      "metric": {
+        "cohesion": -0.21621621621621623,
+        "coupling": 0.0,
+        "complexity": 0.9,
+        "readability": 0.918918918918919,
+        "architecture": -0.01694915254237288
+      }
+    },
+    {
+      "index": 5,
+      "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtractedExtractedExtracted",
+      "verdict": {
+        "smell": "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtractedExtractedExtracted",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.323",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "MessageChains:org.tap4j.representer.Tap13Representer.printTestResultExtractedExtractedExtractedExtractedExtracted"
+      ],
+      "cascading_violation": false,
+      "prerequisites_satisfied": true,
+      "metric": {
+        "cohesion": -0.18681318681318682,
+        "coupling": 0.0,
+        "complexity": 0.9,
+        "readability": 0.918918918918919,
+        "architecture": -0.016666666666666666
+      }
+    }
+  ],
+  "escalations": [],
+  "repetition": 0,
+  "net_smell_resolution": 0,
+  "cascading_violations": 0,
+  "ordering_validity": 1.0,
+  "escalation_rate": 0.0,
+  "generation_attempts": 6,
+  "successful_generations": 5,
+  "generation_success_rate": 0.8333333333333334,
+  "net_smell_resolution_rate_given_generation_success": 0.0,
+  "rejection_reason_counts": {
+    "no_patch": 1
+  }
+}

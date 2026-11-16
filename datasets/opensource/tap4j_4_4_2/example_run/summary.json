@@ -1,0 +1,120 @@
+{
+  "cells": [
+    {
+      "subject": "tap4j",
+      "strategy": "seqrefactor",
+      "generator": "baseline",
+      "net_smell_resolution": 0,
+      "cascading_violations": 0,
+      "ordering_validity": 1.0,
+      "escalation_rate": 0.0,
+      "steps": 6
+    },
+    {
+      "subject": "tap4j",
+      "strategy": "impact_only",
+      "generator": "baseline",
+      "net_smell_resolution": 0,
+      "cascading_violations": 6,
+      "ordering_validity": 0.0,
+      "escalation_rate": 0.0,
+      "steps": 6
+    },
+    {
+      "subject": "tap4j",
+      "strategy": "topo_only",
+      "generator": "baseline",
+      "net_smell_resolution": 0,
+      "cascading_violations": 0,
+      "ordering_validity": 1.0,
+      "escalation_rate": 0.0,
+      "steps": 6
+    },
+    {
+      "subject": "tap4j",
+      "strategy": "unordered",
+      "generator": "baseline",
+      "net_smell_resolution": 0,
+      "cascading_violations": 0,
+      "ordering_validity": 1.0,
+      "escalation_rate": 0.0,
+      "steps": 6
+    }
+  ],
+  "by_strategy": {
+    "seqrefactor": {
+      "net_smell_resolution": 0,
+      "cascading_violations": 0,
+      "ordering_validity": 1.0,
+      "escalation_rate": 0.0,
+      "n_subjects": 1
+    },
+    "impact_only": {
+      "net_smell_resolution": 0,
+      "cascading_violations": 6,
+      "ordering_validity": 0.0,
+      "escalation_rate": 0.0,
+      "n_subjects": 1
+    },
+    "topo_only": {
+      "net_smell_resolution": 0,
+      "cascading_violations": 0,
+      "ordering_validity": 1.0,
+      "escalation_rate": 0.0,
+      "n_subjects": 1
+    },
+    "unordered": {
+      "net_smell_resolution": 0,
+      "cascading_violations": 0,
+      "ordering_validity": 1.0,
+      "escalation_rate": 0.0,
+      "n_subjects": 1
+    }
+  },
+  "hypothesis_tests": {
+    "H1_fewer_cascading_violations_vs_unordered": {
+      "n": 1,
+      "statistic": null,
+      "p_value": null,
+      "effect_size_r": null,
+      "ci_low": null,
+      "ci_high": null,
+      "mean_difference": null,
+      "supported": null,
+      "note": "only 1 paired observation(s) (minimum 5 required); insufficient for a paired test -- a data-coverage gap, not a negative result."
+    },
+    "H2_higher_nsr_vs_unordered": {
+      "n": 1,
+      "statistic": null,
+      "p_value": null,
+      "effect_size_r": null,
+      "ci_low": null,
+      "ci_high": null,
+      "mean_difference": null,
+      "supported": null,
+      "note": "only 1 paired observation(s) (minimum 5 required); insufficient for a paired test -- a data-coverage gap, not a negative result."
+    },
+    "H2_higher_nsr_vs_topo_only": {
+      "n": 1,
+      "statistic": null,
+      "p_value": null,
+      "effect_size_r": null,
+      "ci_low": null,
+      "ci_high": null,
+      "mean_difference": null,
+      "supported": null,
+      "note": "only 1 paired observation(s) (minimum 5 required); insufficient for a paired test -- a data-coverage gap, not a negative result."
+    },
+    "H3_higher_auc_vs_topo_only": {
+      "n": 1,
+      "statistic": null,
+      "p_value": null,
+      "effect_size_r": null,
+      "ci_low": null,
+      "ci_high": null,
+      "mean_difference": null,
+      "supported": null,
+      "note": "only 1 paired observation(s) (minimum 5 required); insufficient for a paired test -- a data-coverage gap, not a negative result."
+    }
+  }
+}

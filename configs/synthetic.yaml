@@ -3,9 +3,8 @@
 # regenerate the whole corpus with `uv run python -c "from seqrefactor.synth.build_corpus
 # import build_corpus, write_corpus_md; build_corpus(); write_corpus_md()"`).
 #
-# WARNING (matches configs/opensource.yaml / configs/ablation.yaml): the orchestrator
-# mutates its target module in place. NEVER point subjects_glob at datasets/synthetic/
-# directly for a real run -- copy the corpus to a scratch location first.
+# `seqrefactor run` isolates every strategy/generator cell in a temporary module copy.
+# Scripts calling Orchestrator.run_one() directly must still use scratch copies.
 subjects_glob: "datasets/synthetic/*/"
 # 8 arms (Working Brief Phase 2c §3 adds random/random_topological to Phase 2's five;
 # Working Brief Phase 4 / E3 adds ouni_nsga2, a real NSGA-II multi-objective search
@@ -23,6 +22,5 @@ seed: 20260101
 # Corpus subjects carry 2-31 planted smells each (see CORPUS.md); 10 steps covers the
 # small/medium tiers and every conflict subject fully (conflict subjects have 2-7
 # smells and terminate long before the cap regardless), and a meaningful portion of
-# the large/xlarge tiers, while keeping total run cost bounded -- see
-# PHASE2_PLAN.md's cost/scope note.
+# the large/xlarge tiers, while keeping total run cost bounded.
 max_steps: 10

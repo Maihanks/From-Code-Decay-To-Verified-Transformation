@@ -3,11 +3,8 @@
 # was derived). Baseline generator only: no API key/network needed, and it keeps the
 # run deterministic and reproducible run to run.
 #
-# WARNING (matches configs/ablation.yaml's own warning for datasets/synthetic/): the
-# orchestrator mutates its target module in place. NEVER point subjects_glob at
-# datasets/opensource/ directly -- copy the subject to a scratch location first:
-#   cp -r datasets/opensource/json_java_v1 /tmp/scratch_json_java
-# and point subjects_glob at the copy before running `seqrefactor run`.
+# `seqrefactor run` isolates every strategy/generator cell in a temporary module copy.
+# Scripts calling Orchestrator.run_one() directly must still copy this subject first.
 subjects_glob: "datasets/opensource/json_java_v1/"
 strategies: ["seqrefactor", "impact_only", "topo_only", "unordered"]
 generators: ["baseline"]

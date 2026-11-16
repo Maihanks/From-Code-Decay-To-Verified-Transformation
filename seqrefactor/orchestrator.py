@@ -306,9 +306,12 @@ class Orchestrator:
         )
 
     def run_matrix(self, cfg: Config, subject_paths: list[Path]) -> list[RunReport]:
-        return [
-            self.run_one(path, cfg, strategy=strategy, generator=generator)
-            for path in subject_paths
-            for strategy in cfg.strategies
-            for generator in cfg.generators
-        ]
+        reports = []
+        for path in subject_paths:
+            for strategy in cfg.strategies:
+                for generator in cfg.generators:
+                    with isolated_copy(path) as run_path:
+                        reports.append(
+                            self.run_one(run_path, cfg, strategy=strategy, generator=generator)
+                        )
+        return reports

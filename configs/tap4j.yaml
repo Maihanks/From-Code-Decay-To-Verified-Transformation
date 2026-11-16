@@ -1,0 +1,12 @@
+# Pinned tap4j 4.4.2 core module; run_matrix makes a disposable copy per strategy.
+subjects_glob: "datasets/opensource/tap4j_4_4_2/tap4j/"
+strategies: ["seqrefactor", "impact_only", "topo_only", "unordered"]
+generators: ["baseline"]
+impact_weights:
+  alpha: 0.4
+  beta: 0.4
+  gamma: 0.2
+discount: 0.9
+coverage_min: 0.0
+seed: 20260101
+max_steps: 6

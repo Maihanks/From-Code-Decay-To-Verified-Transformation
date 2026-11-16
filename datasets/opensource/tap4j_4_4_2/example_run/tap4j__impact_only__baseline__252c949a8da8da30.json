@@ -1,0 +1,150 @@
+{
+  "subject": "tap4j",
+  "strategy": "impact_only",
+  "generator": "baseline",
+  "steps": [
+    {
+      "index": 0,
+      "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElement",
+      "verdict": {
+        "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElement",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.285",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtracted"
+      ],
+      "cascading_violation": true,
+      "prerequisites_satisfied": false,
+      "metric": {
+        "cohesion": -0.4,
+        "coupling": 0.0,
+        "complexity": 0.9285714285714286,
+        "readability": 0.958904109589041,
+        "architecture": -0.0625
+      }
+    },
+    {
+      "index": 1,
+      "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtracted",
+      "verdict": {
+        "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtracted",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.299",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtracted"
+      ],
+      "cascading_violation": true,
+      "prerequisites_satisfied": false,
+      "metric": {
+        "cohesion": -0.3333333333333333,
+        "coupling": 0.0,
+        "complexity": 0.9285714285714286,
+        "readability": 0.958904109589041,
+        "architecture": -0.058823529411764705
+      }
+    },
+    {
+      "index": 2,
+      "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtracted",
+      "verdict": {
+        "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtracted",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.309",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtracted"
+      ],
+      "cascading_violation": true,
+      "prerequisites_satisfied": false,
+      "metric": {
+        "cohesion": -0.2857142857142857,
+        "coupling": 0.0,
+        "complexity": 0.9285714285714286,
+        "readability": 0.958904109589041,
+        "architecture": -0.05555555555555555
+      }
+    },
+    {
+      "index": 3,
+      "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtracted",
+      "verdict": {
+        "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtracted",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.317",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtractedExtracted"
+      ],
+      "cascading_violation": true,
+      "prerequisites_satisfied": false,
+      "metric": {
+        "cohesion": -0.25,
+        "coupling": 0.0,
+        "complexity": 0.9285714285714286,
+        "readability": 0.958904109589041,
+        "architecture": -0.05263157894736842
+      }
+    },
+    {
+      "index": 4,
+      "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtractedExtracted",
+      "verdict": {
+        "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtractedExtracted",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.323",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtractedExtractedExtracted"
+      ],
+      "cascading_violation": true,
+      "prerequisites_satisfied": false,
+      "metric": {
+        "cohesion": -0.2222222222222222,
+        "coupling": 0.0,
+        "complexity": 0.9285714285714286,
+        "readability": 0.958904109589041,
+        "architecture": -0.05
+      }
+    },
+    {
+      "index": 5,
+      "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtractedExtractedExtracted",
+      "verdict": {
+        "smell": "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtractedExtractedExtracted",
+        "accepted": true,
+        "rationale": "tests pass, architecture ok, aggregate metric delta 0.328",
+        "reason": "accepted"
+      },
+      "introduced": [
+        "LongMethod:org.tap4j.model.TapElementFactory.createTapElementExtractedExtractedExtractedExtractedExtractedExtracted"
+      ],
+      "cascading_violation": true,
+      "prerequisites_satisfied": false,
+      "metric": {
+        "cohesion": -0.2,
+        "coupling": 0.0,
+        "complexity": 0.9285714285714286,
+        "readability": 0.958904109589041,
+        "architecture": -0.047619047619047616
+      }
+    }
+  ],
+  "escalations": [],
+  "repetition": 0,
+  "net_smell_resolution": 0,
+  "cascading_violations": 6,
+  "ordering_validity": 0.0,
+  "escalation_rate": 0.0,
+  "generation_attempts": 6,
+  "successful_generations": 6,
+  "generation_success_rate": 1.0,
+  "net_smell_resolution_rate_given_generation_success": 0.0,
+  "rejection_reason_counts": {}
+}
